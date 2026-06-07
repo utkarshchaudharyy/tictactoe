@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Tic Tac Toe</title>
+<link rel="stylesheet" href="tictactoe.css">
+</head>
+
+<body>
+
+<div class="box">
+
+    <!-- TITLE -->
+    <div class="logo">⭕ Tic Tac Toe</div>
+
+    <!-- GAME BOARD -->
+    <div id="board"></div>
+
+    <!-- MESSAGE -->
+    <p id="message">Turn: X</p>
+
+    <!-- RESTART -->
+    <button onclick="resetGame()">Restart</button>
+
+</div>
+
+<script>
+
+// ---------------- VARIABLES ----------------
+let currentPlayer = "X";        // X or O turn
+let gameOver = false;           // game status
+let boardArray = ["","","","","","","","",""]; // 9 boxes
+
+// win positions
+let winCases = [
+[0,1,2],[3,4,5],[6,7,8],
+[0,3,6],[1,4,7],[2,5,8],
+[0,4,8],[2,4,6]
+];
+
+// ---------------- CREATE BOARD ----------------
+let board = document.getElementById("board");
+let message = document.getElementById("message");
+
+// create 9 cells only once
+for(let i=0;i<9;i++){
+    let cell = document.createElement("div");
+    cell.className = "cell";
+
+    // when click on cell
+    cell.onclick = function(){
+        playMove(i, cell);
+    };
+
+    board.appendChild(cell);
+}
+
+// ---------------- PLAY MOVE ----------------
+function playMove(index, cell){
+
+    // if already filled or game ended
+    if(boardArray[index] !== "" || gameOver) return;
+
+    // fill cell
+    boardArray[index] = currentPlayer;
+    cell.innerText = currentPlayer;
+
+    // check win
+    if(checkWin()){
+        message.innerText = currentPlayer + " Wins 🎉";
+        gameOver = true;
+        return;
+    }
+
+    // check draw
+    if(!boardArray.includes("")){
+        message.innerText = "Draw 🤝";
+        gameOver = true;
+        return;
+    }
+
+    // change turn
+    currentPlayer = (currentPlayer === "X") ? "O" : "X";
+    message.innerText = "Turn: " + currentPlayer;
+}
+
+// ---------------- CHECK WIN ----------------
+function checkWin(){
+    return winCases.some(pattern=>{
+        let a = pattern[0];
+        let b = pattern[1];
+        let c = pattern[2];
+
+        return boardArray[a] &&
+               boardArray[a] === boardArray[b] &&
+               boardArray[a] === boardArray[c];
+    });
+}
+
+// ---------------- RESET GAME ----------------
+function resetGame(){
+    location.reload();
+}
+
+</script>
+
+</body>
+</html>
